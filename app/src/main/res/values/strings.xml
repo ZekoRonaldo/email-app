@@ -1,0 +1,142 @@
+<resources>
+    <string name="app_name">Email App</string>
+    <string name="app_name_short">Email</string>
+
+    <!-- Inbox -->
+    <string name="inbox_title">Inbox</string>
+    <string name="inbox_empty">No messages in this folder</string>
+    <string name="inbox_loading">Loading messages…</string>
+    <string name="inbox_error">Unable to load messages</string>
+    <string name="inbox_retry">Retry</string>
+
+    <!-- Thread -->
+    <string name="thread_reply">Reply</string>
+    <string name="thread_reply_all">Reply all</string>
+    <string name="thread_forward">Forward</string>
+    <string name="thread_flag">Flag</string>
+    <string name="thread_unflag">Unflag</string>
+    <string name="thread_archive">Archive</string>
+    <string name="thread_delete">Delete</string>
+    <string name="thread_mark_read">Mark as read</string>
+    <string name="thread_mark_unread">Mark as unread</string>
+    <string name="thread_more">More options</string>
+
+    <!-- Compose -->
+    <string name="compose_new">New message</string>
+    <string name="compose_to">To</string>
+    <string name="compose_cc">Cc</string>
+    <string name="compose_bcc">Bcc</string>
+    <string name="compose_subject">Subject</string>
+    <string name="compose_subject_hint">Add a subject</string>
+    <string name="compose_body_hint">Start typing…</string>
+    <string name="compose_send">Send</string>
+    <string name="compose_schedule">Schedule send</string>
+    <string name="compose_save_draft">Save draft</string>
+    <string name="compose_discard">Discard</string>
+    <string name="compose_attach">Attach file</string>
+    <string name="compose_from">From</string>
+    <string name="compose_sending">Sending…</string>
+    <string name="compose_sent">Sent</string>
+    <string name="compose_draft_saved">Draft saved</string>
+    <string name="compose_error_send">Failed to send</string>
+    <string name="compose_error_draft">Failed to save draft</string>
+
+    <!-- Search -->
+    <string name="search_title">Search</string>
+    <string name="search_hint">Search emails…</string>
+    <string name="search_no_results">No results found</string>
+    <string name="search_try_different">Try different keywords</string>
+    <string name="search_recent">Recent searches</string>
+    <string name="search_clear_history">Clear history</string>
+    <string name="search_filters">Filters</string>
+
+    <!-- Cleaning -->
+    <string name="cleaning_title">Cleaning Mode</string>
+    <string name="cleaning_scan">Scan inbox</string>
+    <string name="cleaning_scanning">Scanning…</string>
+    <string name="cleaning_empty">Nothing to clean</string>
+    <string name="cleaning_empty_message">Your inbox looks tidy!</string>
+    <string name="cleaning_messages_scanned">Messages scanned</string>
+    <string name="cleaning_space_savings">Space to reclaim</string>
+    <string name="cleaning_action_unsubscribe_archive">Unsubscribe & Archive</string>
+    <string name="cleaning_action_archive">Archive</string>
+    <string name="cleaning_action_delete">Delete</string>
+    <string name="cleaning_action_move">Move to folder</string>
+    <string name="cleaning_action_keep">Keep</string>
+    <string name="cleaning_confirm_unsubscribe">This will unsubscribe you from %1$s emails. Continue?</string>
+    <string name="cleaning_confirm_archive">Archive %1$d emails?</string>
+    <string name="cleaning_confirm_delete">Permanently delete %1$d emails?</string>
+    <string name="cleaning_undo">Undo</string>
+    <string name="cleaning_undone">%1$d emails restored</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_accounts">Accounts</string>
+    <string name="settings_add_account">Add account</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_density">Density</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_notifications_enabled">Enable notifications</string>
+    <string name="settings_notification_sound">Notification sound</string>
+    <string name="settings_vibration">Vibration</string>
+    <string name="settings_quiet_hours">Quiet hours</string>
+    <string name="settings_sync">Sync</string>
+    <string name="settings_auto_sync">Auto-sync</string>
+    <string name="settings_sync_frequency">Sync frequency</string>
+    <string name="settings_wifi_only">Sync over Wi-Fi only</string>
+    <string name="settings_cleaning">Cleaning Mode</string>
+    <string name="settings_auto_scan">Auto-scan</string>
+    <string name="settings_scan_frequency">Scan frequency</string>
+    <string name="settings_default_actions">Default actions</string>
+    <string name="settings_privacy">Privacy & Security</string>
+    <string name="settings_block_tracking">Block tracking pixels</string>
+    <string name="settings_storage">Data & storage</string>
+    <string name="settings_export">Export data</string>
+    <string name="settings_delete_account">Delete account</string>
+    <string name="settings_about">About</string>
+    <string name="settings_version">Version</string>
+    <string name="settings_privacy_policy">Privacy Policy</string>
+    <string name="settings_terms">Terms of Service</string>
+    <string name="settings_licenses">Open source licenses</string>
+    <string name="settings_feedback">Send feedback</string>
+
+    <!-- Account -->
+    <string name="account_sync_enabled">Sync enabled</string>
+    <string name="account_sync_disabled">Sync disabled</string>
+    <string name="account_last_synced">Last synced</string>
+    <string name="account_never_synced">Never synced</string>
+    <string name="account_sync_now">Sync now</string>
+    <string name="account_sync_frequency">Sync frequency</string>
+    <string name="account_folders">Folders to sync</string>
+    <string name="account_export">Export account data</string>
+    <string name="account_remove">Remove account</string>
+    <string name="account_remove_confirm">Remove this account? All emails will be deleted from this device.</string>
+
+    <!-- General -->
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="confirm">Confirm</string>
+    <string name="delete">Delete</string>
+    <string name="save">Save</string>
+    <string name="loading">Loading…</string>
+    <string name="error_generic">Something went wrong</string>
+    <string name="error_network">Network error</string>
+    <string name="error_auth">Authentication failed</string>
+    <string name="retry">Retry</string>
+    <string name="done">Done</string>
+    <string name="next">Next</string>
+    <string name="skip">Skip</string>
+
+    <!-- Time formats -->
+    <string name="time_just_now">Just now</string>
+    <string name="time_minutes_ago">%1$dm ago</string>
+    <string name="time_hours_ago">%1$dh ago</string>
+    <string name="time_days_ago">%1$dd ago</string>
+
+    <!-- File sizes -->
+    <string name="size_bytes">%1$d B</string>
+    <string name="size_kb">%1$d KB</string>
+    <string name="size_mb">%.1f MB</string>
+    <string name="size_gb">%.1f GB</string>
+</resources>

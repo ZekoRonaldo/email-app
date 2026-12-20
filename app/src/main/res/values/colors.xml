@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary - Forest/Mint -->
+    <color name="primary">#2D6B4F</color>
+    <color name="primary_variant">#1A4D35</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary_container">#D6F4E3</color>
+    <color name="on_primary_container">#0D2B1A</color>
+
+    <!-- Primary Dark -->
+    <color name="primary_dark">#4ADE80</color>
+    <color name="primary_dark_variant">#38C76D</color>
+    <color name="on_primary_dark">#0D0D0E</color>
+    <color name="primary_container_dark">#1A3D2E</color>
+    <color name="on_primary_container_dark">#D6F4E3</color>
+
+    <!-- Secondary - Warm Gold -->
+    <color name="secondary">#6B5B2D</color>
+    <color name="secondary_variant">#50451E</color>
+    <color name="on_secondary">#FFFFFF</color>
+    <color name="secondary_container">#F5EFC8</color>
+    <color name="on_secondary_container">#231C00</color>
+
+    <!-- Secondary Dark -->
+    <color name="secondary_dark">#E8D56A</color>
+    <color name="secondary_dark_variant">#CCB84E</color>
+    <color name="on_secondary_dark">#0D0D0E</color>
+    <color name="secondary_container_dark">#3D3500</color>
+    <color name="on_secondary_container_dark">#F5EFC8</color>
+
+    <!-- Tertiary - Soft Blue -->
+    <color name="tertiary">#2D5B6B</color>
+    <color name="tertiary_variant">#1E4250</color>
+    <color name="on_tertiary">#FFFFFF</color>
+    <color name="tertiary_container">#D6E8F4</color>
+    <color name="on_tertiary_container">#001D2B</color>
+
+    <!-- Tertiary Dark -->
+    <color name="tertiary_dark">#8ECBE8</color>
+    <color name="tertiary_dark_variant">#6DB8D4</color>
+    <color name="on_tertiary_dark">#0D0D0E</color>
+    <color name="tertiary_container_dark">#003344</color>
+    <color name="on_tertiary_container_dark">#D6E8F4</color>
+
+    <!-- Error -->
+    <color name="error">#C0392B</color>
+    <color name="error_variant">#A02D22</color>
+    <color name="on_error">#FFFFFF</color>
+    <color name="error_container">#FDECEA</color>
+    <color name="on_error_container">#410002</color>
+
+    <!-- Error Dark -->
+    <color name="error_dark">#EF6B5E</color>
+    <color name="on_error_dark">#0D0D0E</color>
+    <color name="error_container_dark">#5C1A15</color>
+    <color name="on_error_container_dark">#FDECEA</color>
+
+    <!-- Background -->
+    <color name="background">#FAFAFA</color>
+    <color name="on_background">#1A1A1C</color>
+
+    <!-- Background Dark -->
+    <color name="background_dark">#0D0D0E</color>
+    <color name="on_background_dark">#E8E8EA</color>
+
+    <!-- Surface -->
+    <color name="surface">#FFFFFF</color>
+    <color name="on_surface">#1A1A1C</color>
+    <color name="surface_variant">#F0F0F3</color>
+    <color name="on_surface_variant">#4A4A4F</color>
+    <color name="surface_container">#F5F5F8</color>
+    <color name="surface_container_high">#EAEAEF</color>
+    <color name="surface_container_highest">#E0E0E6</color>
+
+    <!-- Surface Dark -->
+    <color name="surface_dark">#161618</color>
+    <color name="on_surface_dark">#E8E8EA</color>
+    <color name="surface_variant_dark">#1E1E22</color>
+    <color name="on_surface_variant_dark">#BEBEC6</color>
+    <color name="surface_container_dark">#1A1A1D</color>
+    <color name="surface_container_high_dark">#222226</color>
+    <color name="surface_container_highest_dark">#2A2A2F</color>
+
+    <!-- Outline -->
+    <color name="outline">#D0D0D6</color>
+    <color name="outline_variant">#CACACF</color>
+
+    <!-- Outline Dark -->
+    <color name="outline_dark">#3A3A3E</color>
+    <color name="outline_variant_dark">#303035</color>
+
+    <!-- Inverse -->
+    <color name="inverse_surface">#2D2D30</color>
+    <color name="inverse_on_surface">#E8E8EA</color>
+    <color name="inverse_primary">#4ADE80</color>
+
+    <!-- Shadow & Scrim -->
+    <color name="shadow">#000000</color>
+    <color name="scrim">#000000</color>
+
+    <!-- Ripple -->
+    <color name="ripple">#000000</color>
+
+    <!-- Folder colors -->
+    <color name="folder_inbox">#2D6B4F</color>
+    <color name="folder_sent">#6B5B2D</color>
+    <color name="folder_drafts">#2D5B6B</color>
+    <color name="folder_trash">#C0392B</color>
+    <color name="folder_spam">#E67E22</color>
+    <color name="folder_archive">#7F8C8D</color>
+    <color name="folder_important">#E74C3C</color>
+    <color name="folder_starred">#F39C12</color>
+
+    <!-- Bundle colors -->
+    <color name="bundle_primary">#2D6B4F</color>
+    <color name="bundle_promotions">#6B5B2D</color>
+    <color name="bundle_social">#2D5B6B</color>
+    <color name="bundle_updates">#5B2D6B</color>
+    <color name="bundle_newsletters">#4A6B2D</color>
+    <color name="bundle_travel">#6B4A2D</color>
+    <color name="bundle_finance">#2D6B5B</color>
+
+    <!-- Avatar colors -->
+    <color name="avatar_0">#2D6B4F</color>
+    <color name="avatar_1">#6B5B2D</color>
+    <color name="avatar_2">#2D5B6B</color>
+    <color name="avatar_3">#5B2D6B</color>
+    <color name="avatar_4">#6B4A2D</color>
+    <color name="avatar_5">#2D6B5B</color>
+    <color name="avatar_6">#6B2D3D</color>
+    <color name="avatar_7">#4A6B2D</color>
+
+    <!-- Status indicators -->
+    <color name="unread_indicator">#2D6B4F</color>
+    <color name="flagged_indicator">#F39C12</color>
+    <color name="attachment_indicator">#7F8C8D</color>
+    <color name="calendar_indicator">#E74C3C</color>
+</resources>
