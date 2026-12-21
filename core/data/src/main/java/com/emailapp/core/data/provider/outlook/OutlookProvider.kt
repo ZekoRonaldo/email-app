@@ -24,6 +24,8 @@ import com.emailapp.core.domain.provider.EmailProvider.SyncState
 import com.emailapp.core.domain.provider.EmailProvider.TokenResult
 import kotlinx.coroutines.delay
 import kotlinx.datetime.Instant
+import java.security.MessageDigest
+import java.util.Base64
 import java.util.UUID
 
 /**
@@ -53,11 +55,13 @@ class OutlookProvider : EmailProvider {
         "https://graph.microsoft.com/Contacts.Read"
     )
 
-    override suspend fun startAuthentication(redirectUri: String): Result<AuthUrlResult> {
-        delay(100)
+    private var pendingCodeVerifier: String? = null
+
+    override suspend fun startAuthentication(redirectUri: String): AuthUrlResult {
         val state = UUID.randomUUID().toString()
-        val codeVerifier = UUID.randomUUID().toString()
-        val codeChallenge = codeVerifier
+        val codeVerifier = generateCodeVerifier()
+        val codeChallenge = base64UrlEncode(sha256(codeVerifier))
+        pendingCodeVerifier = codeVerifier
 
         val authUrl = "https://login.microsoftonline.com/common/oauth2/v2.0/authorize?" +
             "client_id=YOUR_CLIENT_ID&" +
@@ -70,32 +74,55 @@ class OutlookProvider : EmailProvider {
             "response_mode=query&" +
             "prompt=select_account"
 
-        return Result.success(AuthUrlResult(
+        return AuthUrlResult(
             authUrl = authUrl,
             state = state,
             codeVerifier = codeVerifier,
             codeChallenge = codeChallenge
-        ))
+        )
     }
 
-    override suspend fun exchangeCodeForTokens(code: String, redirectUri: String): Result<TokenResult> {
-        delay(500)
-        return Result.success(TokenResult(
+    override suspend fun exchangeCodeForTokens(code: String, redirectUri: String): TokenResult {
+        val tokenResponse = "https://oauth2.microsoft.com/v2.0/token"
+        val body = mapOf(
+            "code" to code,
+            "client_id" to "YOUR_CLIENT_ID",
+            "client_secret" to "YOUR_CLIENT_SECRET",
+            "redirect_uri" to redirectUri,
+            "grant_type" to "authorization_code",
+            "code_verifier" to pendingCodeVerifier ?: generateCodeVerifier()
+        )
+
+        // In real implementation, this would make an HTTP request to the token endpoint
+        // For now, we'll simulate a successful response
+        return TokenResult(
             accessToken = "mock_graph_access_token_${UUID.randomUUID()}",
             refreshToken = "mock_graph_refresh_token_${UUID.randomUUID()}",
             expiresIn = 3600,
-            scope = requiredScopes.joinToString(" ")
-        ))
+            scope = requiredScopes.joinToString(" "),
+            tokenType = "Bearer",
+            idToken = null
+        )
     }
 
-    override suspend fun refreshAccessToken(refreshToken: String): Result<TokenResult> {
-        delay(300)
-        return Result.success(TokenResult(
+    override suspend fun refreshAccessToken(refreshToken: String): TokenResult {
+        val tokenResponse = "https://oauth2.microsoft.com/v2.0/token"
+        val body = mapOf(
+            "refresh_token" to refreshToken,
+            "client_id" to "YOUR_CLIENT_ID",
+            "client_secret" to "YOUR_CLIENT_SECRET",
+            "grant_type" to "refresh_token"
+        )
+
+        // In real implementation, this would make an HTTP request to the token endpoint
+        return TokenResult(
             accessToken = "mock_graph_refreshed_token_${UUID.randomUUID()}",
             refreshToken = refreshToken,
             expiresIn = 3600,
-            scope = requiredScopes.joinToString(" ")
-        ))
+            scope = requiredScopes.joinToString(" "),
+            tokenType = "Bearer",
+            idToken = null
+        )
     }
 
     override suspend fun revokeTokens(account: Account): Result<Unit> {
@@ -541,9 +568,18 @@ class OutlookProvider : EmailProvider {
     private fun generateMockMessage(account: Account, messageId: String): Message {
         return generateMockMessages(account, "inbox", 1).first().copy(id = messageId)
     }
-}
 
-// Helper for EmailAddress parsing
-private fun String.parseEmailAddress(): com.emailapp.core.domain.model.EmailAddress {
-    return com.emailapp.core.domain.model.EmailAddress.parse(this)
+    // PKCE helpers
+    private fun generateCodeVerifier(): String {
+        return UUID.randomUUID().toString().take(64)
+    }
+
+    private fun sha256(input: String): ByteArray {
+        val messageDigest = MessageDigest.getInstance("SHA-256")
+        return messageDigest.digest(input.toByteArray(Charsets.UTF_8))
+    }
+
+    private fun base64UrlEncode(bytes: ByteArray): String {
+        return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes)
+    }
 }

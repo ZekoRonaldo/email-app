@@ -40,6 +40,11 @@ dependencies {
     implementation("androidx.room:room-paging:2.6.1")
     ksp("androidx.room:room-compiler:2.6.1")
 
+    // Gmail API & Auth
+    implementation("com.google.api-client:google-api-client-android:1.34.2")
+    implementation("com.google.apis:google-api-services-gmail:v1-rev20240101-2.0.0")
+    implementation("com.google.auth:google-auth-library-oauth2-http:1.19.0")
+
     // Ktor
     implementation("io.ktor:ktor-client-core:3.0.3")
     implementation("io.ktor:ktor-client-android:3.0.3")
