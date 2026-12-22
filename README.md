@@ -361,4 +361,4 @@ Proprietary - All rights reserved.
 
 ---
 
-**Note:** This is a functional prototype demonstrating architecture, UI, and core flows. Production deployment requires the backend, real provider integrations, and completion of all security/review items listed above.
+**Note:** This is a functional prototype demonstrating architecture, UI, and core flows. Production deployment requires the backend, real provider integrations, and completion of all security/review items listed above.CI trigger
