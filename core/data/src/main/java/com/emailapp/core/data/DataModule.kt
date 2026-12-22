@@ -2,11 +2,11 @@ package com.emailapp.core.data
 
 import android.content.Context
 import com.emailapp.core.data.db.AppDatabase
-import com.emailapp.core.data.provider.ProviderModule
-import com.emailapp.core.data.repository.*
-import com.emailapp.core.domain.model.Account
-import com.emailapp.core.domain.provider.EmailProvider
-import com.emailapp.core.domain.provider.ProviderFactory
+import com.emailapp.core.data.repository.AccountRepositoryImpl
+import com.emailapp.core.data.repository.AttachmentRepositoryImpl
+import com.emailapp.core.data.repository.FolderRepositoryImpl
+import com.emailapp.core.data.repository.MessageRepositoryImpl
+import com.emailapp.core.data.repository.ThreadRepositoryImpl
 import com.emailapp.core.domain.repository.AccountRepository
 import com.emailapp.core.domain.repository.AttachmentRepository
 import com.emailapp.core.domain.repository.FolderRepository
@@ -24,7 +24,7 @@ object DataModule {
 
     @Provides
     @Singleton
-    fun provideDatabase(@androidx.hilt.android.qualifiers.ApplicationContext context: Context): AppDatabase {
+    fun provideDatabase(@dagger.hilt.android.qualifiers.ApplicationContext context: Context): AppDatabase {
         return AppDatabase.getInstance(context)
     }
 
@@ -58,6 +58,3 @@ object DataModule {
         return AttachmentRepositoryImpl(database)
     }
 }
-
-// Re-export ProviderModule
-export com.emailapp.core.data.provider.ProviderModule

@@ -70,7 +70,7 @@ dependencies {
     implementation("com.google.crypto.tink:tink-android:1.10.0")
 
     // SQLCipher
-    implementation("net.zetetic:sqlcipher:4.5.3")
+    implementation("net.zetetic:android-database-sqlcipher:4.5.3")
 
     // Core Domain
     implementation(project(":core:domain"))

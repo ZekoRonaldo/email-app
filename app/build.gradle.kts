@@ -173,7 +173,7 @@ dependencies {
     implementation("com.google.firebase:firebase-messaging:24.1.0")
 
     // SQLCipher for encrypted Room
-    implementation("net.zetetic:sqlcipher:4.5.3")
+    implementation("net.zetetic:android-database-sqlcipher:4.5.3")
 
     // Feature Modules
     implementation(project(":core:data"))

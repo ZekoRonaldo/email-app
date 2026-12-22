@@ -1,6 +1,8 @@
 package com.emailapp.core.data.db
 
 import android.content.Context
+import net.sqlcipher.database.SQLiteDatabase
+import net.sqlcipher.database.SupportFactory
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
@@ -36,14 +38,21 @@ abstract class AppDatabase : RoomDatabase() {
         @Volatile
         private var INSTANCE: AppDatabase? = null
 
+        private const val DB_NAME = "email_app.db"
+        private const val DB_VERSION = 1
+
         fun getInstance(context: Context): AppDatabase {
             return INSTANCE ?: synchronized(this) {
+                val passphrase = DbPassphraseManager.getOrCreate(context.applicationContext)
+                SQLiteDatabase.loadLibs(context.applicationContext)
+                val supportFactory = SupportFactory(passphrase)
                 val instance = Room.databaseBuilder(
                     context.applicationContext,
                     AppDatabase::class.java,
-                    "email_app.db"
+                    DB_NAME
                 )
-                    .fallbackToDestructiveMigration() // For development; use proper migrations in production
+                    .openHelperFactory(supportFactory)
+                    .fallbackToDestructiveMigration()
                     .build()
                 INSTANCE = instance
                 instance
